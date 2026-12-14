@@ -75,11 +75,12 @@ def Housing_Pump_Case(pump_type=PUMP_TYPE):
                 # Shallow 2.0 mm NEMA 8 alignment pocket on floor
                 with Locations((px, py, z_floor - 1.0)):
                     Box(PUMP_MOUNT_D, PUMP_MOUNT_D, 2.5, mode=Mode.SUBTRACT)
-                # 2x M3 mounting bosses along Y (40 mm spacing, clears Pump.kicad_pcb by >4 mm)
+                # 2x M3 mounting standoffs along Y (38 mm spacing, clears Pump.kicad_pcb)
+                # Raised to PUMP_MOTOR_H (30 mm) so the planetary pump head ears bolt directly down
                 for dy in [-PUMP_MOUNT_HOLE_SPACING / 2.0, PUMP_MOUNT_HOLE_SPACING / 2.0]:
-                    with Locations((px, py + dy, z_floor + 2.0)):
-                        Cylinder(radius=4.0, height=4.0, mode=Mode.ADD)
-                        Cylinder(radius=PUMP_MOUNT_HOLE_D / 2.0, height=10.0, mode=Mode.SUBTRACT)
+                    with Locations((px, py + dy, z_floor + PUMP_MOTOR_H / 2.0)):
+                        Cylinder(radius=4.2, height=PUMP_MOTOR_H, mode=Mode.ADD)
+                        Cylinder(radius=PUMP_MOUNT_HOLE_D / 2.0, height=PUMP_MOTOR_H + 2.0, mode=Mode.SUBTRACT)
 
         # 7. PCB Mounting Standoffs matching Pump.kicad_pcb mechanical mounting holes (MH1-MH4)
         # Board dimensions: 88 x 51.8 mm, spanning Y = -1.8 mm to Y = +50.0 mm (rear edge at back wall)

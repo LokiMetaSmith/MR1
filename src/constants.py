@@ -201,15 +201,17 @@ PCB_L = 60.0
 PUMP_W = 42.0
 PUMP_L = 60.0
 
-# [Pump Configuration — NEMA 8 Micro-Peristaltic]
-PUMP_TYPE = "NEMA8_Micro"
+# [Pump Configuration — NEMA 8 Planetary Micro-Peristaltic (2x4mm 60A Silicone)]
+PUMP_TYPE = "NEMA8_Planetary"
 PUMP_MOTOR_D = 20.0          # NEMA 8 square body width (20 x 20 mm)
 PUMP_MOTOR_H = 30.0          # NEMA 8 motor stack height (mm)
-PUMP_HEAD_D = 38.0           # bgamari-style grooved stator OD (mm)
-PUMP_HEAD_H = 14.0           # Pump head height (mm); total height = 44.0 mm
+PUMP_HEAD_D = 40.0           # Planetary outer ring housing OD (mm)
+PUMP_HEAD_H = 22.5           # Planetary pump head height (mm); total stack with cap = 55.0 mm
 PUMP_MOUNT_D = 20.5          # Floor pocket / NEMA 8 alignment width (mm)
-PUMP_MOUNT_HOLE_SPACING = 40.0  # Base M3 mounting tab spacing (fits 48.2 mm front bay)
+PUMP_MOUNT_HOLE_SPACING = 38.0  # Base M3 mounting ear spacing (fits 48.2 mm front bay)
 PUMP_MOUNT_HOLE_D = 3.2
+PUMP_TUBE_ID = 2.0           # 2x4 mm 60A silicone tubing ID (mm)
+PUMP_TUBE_OD = 4.0           # 2x4 mm 60A silicone tubing OD (mm)
 PUMP_BAY_Y = -26.0           # Centered in front bay (Y = -50.0 .. -1.8 mm)
 
 EPSILON = 0.01
