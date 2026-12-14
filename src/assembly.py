@@ -259,11 +259,11 @@ def Pump_Module_Assembly(include_pumps=True):
         Housing_Pump_Lid().move(Location((0, 0, PUMP_H / 2.0 + PUMP_LID_THICK / 2.0))),
     ]
     if include_pumps:
-        z_pump_base = -PUMP_H / 2.0 + WALL + 2.0
+        z_pump_base = -PUMP_H / 2.0 + WALL
         for side in [-1, 1]:
             rot_z = 0 if side > 0 else 180
             p = Peristaltic_Pump_12V().move(
-                Location((side * (PUMP_BASE_W / 4.0), -20.0, z_pump_base), (0, 0, rot_z))
+                Location((side * (PUMP_BASE_W / 4.0), PUMP_BAY_Y, z_pump_base), (0, 0, rot_z))
             )
             parts.append(p)
     return Compound(children=parts)

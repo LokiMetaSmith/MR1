@@ -65,23 +65,21 @@ def Housing_Pump_Case(pump_type=PUMP_TYPE):
             extrude(s_seal.sketch, amount=0.6)
         insert(seal.part.move(Location((0, 0, PUMP_H / 2.0))), mode=Mode.ADD)
 
-        # 6. Dual Peristaltic Pump Mounting Bosses & Screw Holes on Floor
-        # Moved forward to py = -20.0 mm (away from back wall USB slots at Y = +60.0 mm)
+        # 6. Dual NEMA 8 Micro-Peristaltic Pump Mounting Bosses & Floor Pockets
+        # Positioned in front of Pump.kicad_pcb (Y = -50.0 .. -1.8 mm) at py = PUMP_BAY_Y (-26.0 mm)
         z_floor = -PUMP_H / 2.0 + WALL
         if pump_type != "Blank":
-            mount_d = PUMP_MOUNT_D if pump_type == "Diitao" else (PUMP_MOUNT_D if pump_type == "Custom" else 0.0)
             for side in [-1, 1]:
                 px = side * (PUMP_BASE_W / 4.0)
-                py = -20.0
-                # Central motor pocket / clearance
-                if mount_d > 0:
-                    with Locations((px, py, z_floor)):
-                        Cylinder(radius=mount_d / 2.0, height=WALL * 2, mode=Mode.SUBTRACT)
-                # 2x M3 mounting bosses along Y (spaced 48mm matching peristaltic pump flange)
-                for dy in [-24.0, 24.0]:
+                py = PUMP_BAY_Y
+                # Shallow 2.0 mm NEMA 8 alignment pocket on floor
+                with Locations((px, py, z_floor - 1.0)):
+                    Box(PUMP_MOUNT_D, PUMP_MOUNT_D, 2.5, mode=Mode.SUBTRACT)
+                # 2x M3 mounting bosses along Y (40 mm spacing, clears Pump.kicad_pcb by >4 mm)
+                for dy in [-PUMP_MOUNT_HOLE_SPACING / 2.0, PUMP_MOUNT_HOLE_SPACING / 2.0]:
                     with Locations((px, py + dy, z_floor + 2.0)):
                         Cylinder(radius=4.0, height=4.0, mode=Mode.ADD)
-                        Cylinder(radius=3.2 / 2.0, height=10.0, mode=Mode.SUBTRACT)
+                        Cylinder(radius=PUMP_MOUNT_HOLE_D / 2.0, height=10.0, mode=Mode.SUBTRACT)
 
         # 7. PCB Mounting Standoffs matching Pump.kicad_pcb mechanical mounting holes (MH1-MH4)
         # Board dimensions: 88 x 51.8 mm, spanning Y = -1.8 mm to Y = +50.0 mm (rear edge at back wall)

@@ -443,6 +443,37 @@ class TestCADFeatureValidation(unittest.TestCase):
         self.assertAlmostEqual(_vol(tci.intersect(rl)), 0.0, delta=1e-3,
                                msg="Torque_Cap_Inner thread interferes with Housing_Lid_Reader neck!")
 
+    def test_nema8_pumps_fit_pump_enclosure(self):
+        """Verify both NEMA 8 micro-peristaltic pumps fit inside Housing_Pump_Case
+        without colliding with Housing_Pump_Lid, bucket walls, or Pump.kicad_pcb."""
+        from src.housing import Housing_Pump_Case, Housing_Pump_Lid
+        from src.connectors import Peristaltic_Pump
+        from src.constants import PUMP_H, PUMP_LID_THICK, PUMP_BASE_W, PUMP_BAY_Y
+
+        def _vol(shape):
+            if shape is None:
+                return 0.0
+            return shape.volume if hasattr(shape, "volume") else sum(s.volume for s in shape)
+
+        pc = Housing_Pump_Case()
+        pl = Housing_Pump_Lid().move(Location((0, 0, PUMP_H / 2.0 + PUMP_LID_THICK / 2.0)))
+        z_floor = -PUMP_H / 2.0 + WALL
+        pump_pcb_box = Solid.make_box(88.0, 51.8, 20.0).move(Location((-44.0, -1.8, z_floor + 6.0)))
+
+        for side in [-1, 1]:
+            rot_z = 0 if side > 0 else 180
+            pump = Peristaltic_Pump().move(
+                Location((side * (PUMP_BASE_W / 4.0), PUMP_BAY_Y, z_floor), (0, 0, rot_z))
+            )
+            bb = pump.bounding_box()
+            self.assertGreater(bb.min.X, -50.0, msg="Pump exceeds -X inner bucket wall")
+            self.assertLess(bb.max.X, 50.0, msg="Pump exceeds +X inner bucket wall")
+            self.assertGreater(bb.min.Y, -50.0, msg="Pump exceeds -Y front bucket wall")
+            self.assertAlmostEqual(_vol(pump.intersect(pl)), 0.0, delta=1e-3,
+                                   msg="NEMA 8 pump interferes with Housing_Pump_Lid")
+            self.assertAlmostEqual(_vol(pump.intersect(pump_pcb_box)), 0.0, delta=1e-3,
+                                   msg="NEMA 8 pump interferes with Pump.kicad_pcb envelope")
+
     def test_ptfe_interposer_features(self):
         """
         Verify the PTFE Interposer (55.0 x 51.962 x 0.8 mm):

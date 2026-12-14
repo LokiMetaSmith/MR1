@@ -37,7 +37,7 @@ from src.cartridge import (
     Nanopore_Wafer_Silicon,
 )
 from src.spacers import PP_Shim, Printed_Spacer, Pogo_Pin_Array_Solid
-from src.connectors import Luer_Bulkhead_Panel_Mount
+from src.connectors import Luer_Bulkhead_Panel_Mount, Peristaltic_Pump
 from simulations.nanopore_electrokinetics import NanoporeElectrokinetics
 from src.torque_cap import Torque_Cap_Outer, Torque_Cap_Inner
 from src.assembly import route_spline, route_wiring
@@ -440,6 +440,7 @@ def _get_base_meshes():
         _BASE_MESH_CACHE = {
             "pump_case": shape_to_pv_mesh(Housing_Pump_Case()),
             "pump_lid": shape_to_pv_mesh(Housing_Pump_Lid()),
+            "nema8_pump": shape_to_pv_mesh(Peristaltic_Pump()),
             "reader_case": shape_to_pv_mesh(Housing_Case_Reader()),
             "reader_lid": shape_to_pv_mesh(Housing_Lid_Reader()),
             "luer_bulkheads": shape_to_pv_mesh(Compound(children=luer_parts)),
@@ -524,8 +525,11 @@ def build_reverse_explosion_scene(progress, cartridge_only=False):
     components = []
 
     if not cartridge_only:
+        z_pump_floor = -PUMP_H / 2.0 + WALL
         components.extend([
             (transform_mesh(m["pump_case"], (0, 0, z["z_pump_case"]), (0, 0, -55), 0.0, 0.0, progress), MATERIALS["housing_pump"]),
+            (transform_mesh(m["nema8_pump"], (-PUMP_BASE_W / 4.0, PUMP_BAY_Y, z_pump_floor), (-30, -35, -15), 180.0, 0.0, progress), MATERIALS["anvil_aluminum"]),
+            (transform_mesh(m["nema8_pump"], (PUMP_BASE_W / 4.0, PUMP_BAY_Y, z_pump_floor), (30, -35, -15), 0.0, 0.0, progress), MATERIALS["anvil_aluminum"]),
             (transform_mesh(m["pump_lid"], (0, 0, z["z_pump_lid"]), (0, 0, -25), 0.0, 0.0, progress), MATERIALS["housing_pump"]),
         ])
 

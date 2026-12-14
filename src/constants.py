@@ -201,13 +201,16 @@ PCB_L = 60.0
 PUMP_W = 42.0
 PUMP_L = 60.0
 
-# [Pump Configuration]
-PUMP_TYPE = "Diitao"
-PUMP_MOTOR_D = 27.6
-PUMP_HEAD_D = 31.7
-PUMP_MOUNT_D = 28.0
-PUMP_MOUNT_HOLE_SPACING = 48.0
+# [Pump Configuration — NEMA 8 Micro-Peristaltic]
+PUMP_TYPE = "NEMA8_Micro"
+PUMP_MOTOR_D = 20.0          # NEMA 8 square body width (20 x 20 mm)
+PUMP_MOTOR_H = 30.0          # NEMA 8 motor stack height (mm)
+PUMP_HEAD_D = 36.0           # 3-roller micro-peristaltic head OD (mm)
+PUMP_HEAD_H = 14.0           # Pump head height (mm); total height = 44.0 mm
+PUMP_MOUNT_D = 20.5          # Floor pocket / NEMA 8 alignment width (mm)
+PUMP_MOUNT_HOLE_SPACING = 40.0  # Base M3 mounting tab spacing (fits 48.2 mm front bay)
 PUMP_MOUNT_HOLE_D = 3.2
+PUMP_BAY_Y = -26.0           # Centered in front bay (Y = -50.0 .. -1.8 mm)
 
 EPSILON = 0.01
 

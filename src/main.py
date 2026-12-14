@@ -30,7 +30,16 @@ from src.spacers import PP_Shim, Delrin_Block, Printed_Spacer, Pogo_Pin_Array_So
 from src.adapters import Threaded_Luer_Adapter, Elbow_Adapter
 from src.torque_cap import Torque_Cap_Outer, Torque_Cap_Inner
 from src.housing import Housing_Pump_Case, Housing_Pump_Lid, Housing_Case_Reader, Housing_Lid_Reader
-from src.connectors import JST_XH_2_Pin_Header, JST_XH_2_Pin_Plug, USB_C_Panel_Mount, Luer_Bulkhead_Panel_Mount, Peristaltic_Pump
+from src.connectors import (
+    JST_XH_2_Pin_Header,
+    JST_XH_2_Pin_Plug,
+    USB_C_Panel_Mount,
+    Luer_Bulkhead_Panel_Mount,
+    Peristaltic_Pump,
+    Peristaltic_Pump_Head_Housing,
+    Peristaltic_Pump_Rotor,
+    Peristaltic_Pump_Cap,
+)
 
 # Mapping of 3D solids and 2D DXF sketches to organized device and tool subdirectories
 DEVICE_MAP = {
@@ -86,6 +95,9 @@ DEVICE_MAP = {
     "Housing_Pump_Lid": "pump",
     "PCB_Pump_Controller": "pump",
     "Peristaltic_Pump": "pump",
+    "Peristaltic_Pump_Head_Housing": "pump",
+    "Peristaltic_Pump_Rotor": "pump",
+    "Peristaltic_Pump_Cap": "pump",
     "JST_XH_2_Pin_Header": "pump",
     "JST_XH_2_Pin_Plug": "pump",
     "PCB_Pump_Controller_DXF": "pump",
@@ -139,6 +151,9 @@ def export_all():
         "Housing_Lid_Reader": Housing_Lid_Reader(),
         "PCB_Pump_Controller": PCB_Pump_Controller(),
         "Peristaltic_Pump": Peristaltic_Pump(),
+        "Peristaltic_Pump_Head_Housing": Peristaltic_Pump_Head_Housing(),
+        "Peristaltic_Pump_Rotor": Peristaltic_Pump_Rotor(),
+        "Peristaltic_Pump_Cap": Peristaltic_Pump_Cap(),
         "JST_XH_2_Pin_Header": JST_XH_2_Pin_Header(),
         "JST_XH_2_Pin_Plug": JST_XH_2_Pin_Plug(),
         "USB_C_Panel_Mount": USB_C_Panel_Mount(),

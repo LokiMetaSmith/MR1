@@ -68,51 +68,121 @@ def JST_XH_2_Pin_Plug():
             Cylinder(radius=WIRE_OD/2.0, height=5.0, mode=Mode.ADD)
     return p.part
 
-def Peristaltic_Pump(pump_type=PUMP_TYPE):
-    """Detailed 12V Peristaltic Dosing Pump 3D Model (Diitao / generic 12V style).
-    Accurate physical sizing model for CAD clearance and assembly verification:
-    - Motor Body: 27.6 mm dia x 38.0 mm length with rear terminal boss
-    - Gearbox / Mounting Flange: 54.0 x 32.0 x 3.0 mm plate with 2x M3 mounting ears (48 mm spacing)
-    - Pump Head: 31.7 mm dia x 20.0 mm height with snap-in detents
-    - Tubing Stubs: Dual 5.0 mm OD x 3.0 mm ID barbed fluid ports
-    - Overall Height: Exactly 58.0 mm
+def Peristaltic_Pump_Head_Housing():
+    """3D-printable stationary stator housing & NEMA 8 adapter for the 3-roller micro-peristaltic pump.
+    Prints flat on Z=0 with zero supports:
+    - 36 x 46 x 3.0 mm base flange with 2x M3 floor mounting holes (+/-20 mm)
+    - NEMA 8 pilot bore (D=11.0 mm) + 4x M2 motor mount holes (15.4 x 15.4 mm)
+    - Stator ring (OD=36.0 mm, ID=29.0 mm, H=11.0 mm) with tangential PharMed BPT tubing slots
     """
     with BuildPart(mode=Mode.PRIVATE) as p:
-        # 1. 12V DC Motor Body (D=27.6mm, H=38.0mm)
-        with Locations((0, 0, 19.0)):
-            Cylinder(radius=PUMP_MOTOR_D / 2.0, height=38.0)
-        # Rear motor boss & terminal tabs
-        with Locations((0, 0, 0.5)):
-            Cylinder(radius=8.0 / 2.0, height=1.0, mode=Mode.ADD)
-        with Locations((-5.0, 0, -0.5), (5.0, 0, -0.5)):
-            Box(2.0, 3.0, 2.0, mode=Mode.ADD)
-
-        # 2. Mounting Flange / Collar (at Z=38.0mm, between motor and pump head)
-        with Locations((0, 0, 38.0 + 1.5)):
-            Box(PUMP_HEAD_D, 54.0, 3.0, mode=Mode.ADD)
-            for dy in [-24.0, 24.0]:
+        # 1. Base flange (Z = 0..3.0 mm)
+        with Locations((0, 0, 1.5)):
+            with BuildSketch():
+                RectangleRounded(PUMP_HEAD_D, 46.0, 2.0)
+            extrude(amount=1.5, both=True)
+            for dy in [-PUMP_MOUNT_HOLE_SPACING / 2.0, PUMP_MOUNT_HOLE_SPACING / 2.0]:
                 with Locations((0, dy, 0)):
-                    Cylinder(radius=3.5 / 2.0, height=5.0, mode=Mode.SUBTRACT)
+                    Cylinder(radius=PUMP_MOUNT_HOLE_D / 2.0, height=5.0, mode=Mode.SUBTRACT)
 
-        # 3. Peristaltic Pump Head (D=31.7mm, H=20.0mm)
-        with Locations((0, 0, 38.0 + 3.0 + 10.0)):
-            Cylinder(radius=PUMP_HEAD_D / 2.0, height=20.0, mode=Mode.ADD)
-            # Side snap-detent cutouts
-            for sx in [-1, 1]:
-                with Locations((sx * (PUMP_HEAD_D / 2.0), 0, 0)):
-                    Box(2.0, 8.0, 10.0, mode=Mode.SUBTRACT)
+        # 2. Stator wall (Z = 3.0..14.0 mm, ID = 29.0 mm -> R_inner = 14.5 mm)
+        with Locations((0, 0, 3.0 + (PUMP_HEAD_H - 3.0) / 2.0)):
+            Cylinder(radius=PUMP_HEAD_D / 2.0, height=PUMP_HEAD_H - 3.0, mode=Mode.ADD)
+            Cylinder(radius=14.5, height=PUMP_HEAD_H, mode=Mode.SUBTRACT)
 
-        # 4. Dual Barbed Fluid Tubing Stubs (5mm OD x 3mm ID)
-        tubing_z = 38.0 + 3.0 + 12.0
-        for dy, ang in [(6.0, 15), (-6.0, -15)]:
-            with Locations((PUMP_HEAD_D / 2.0 - 1.0, dy, tubing_z)):
-                # Outer tube stub
-                Cylinder(radius=5.0 / 2.0, height=14.0, rotation=(0, 90, ang), mode=Mode.ADD)
-                # Barb retention ring
-                with Locations((7.0, 0, 0)):
-                    Cylinder(radius=5.6 / 2.0, height=2.5, rotation=(0, 90, ang), mode=Mode.ADD)
-                # Inner fluid lumen bore
-                Cylinder(radius=3.0 / 2.0, height=22.0, rotation=(0, 90, ang), mode=Mode.SUBTRACT)
+        # 3. NEMA 8 pilot bore + 4x M2 (15.4 x 15.4 mm) faceplate holes through baseplate
+        with Locations((0, 0, 1.5)):
+            Cylinder(radius=11.0 / 2.0, height=5.0, mode=Mode.SUBTRACT)
+            for sx in [-7.7, 7.7]:
+                for sy in [-7.7, 7.7]:
+                    with Locations((sx, sy, 0)):
+                        Cylinder(radius=2.2 / 2.0, height=5.0, mode=Mode.SUBTRACT)
+
+        # 4. Tangential PharMed BPT (2.11 mm OD) entry/exit tubing slots on +X wall
+        for dy in [-7.0, 7.0]:
+            with Locations((PUMP_HEAD_D / 2.0 - 2.0, dy, 8.5)):
+                Box(10.0, 2.6, 5.0, mode=Mode.SUBTRACT)
+
+    return p.part
+
+
+def Peristaltic_Pump_Rotor():
+    """3D-printable 3-arm rotor carrier for MR63ZZ (3x6x2.5 mm) roller bearings.
+    Prints flat on Z=0 with zero supports:
+    - Central hub with 4.15 mm D-shaft bore for NEMA 8 motor
+    - 3x radial arms at R=9.5 mm with integral 2.95 mm bearing pins
+    """
+    with BuildPart(mode=Mode.PRIVATE) as p:
+        # Lower carrier plate (Z = 0..2.5 mm)
+        with Locations((0, 0, 1.25)):
+            Cylinder(radius=12.5, height=2.5, mode=Mode.ADD)
+            # Lightening cutouts between the 3 arms
+            for k in range(3):
+                ang = k * 120.0 + 60.0
+                with Locations(Rotation(0, 0, ang) * Location((8.2, 0, 0))):
+                    Cylinder(radius=3.2, height=4.0, mode=Mode.SUBTRACT)
+
+        # Central shaft hub (Z = 0..8.0 mm)
+        with Locations((0, 0, 4.0)):
+            Cylinder(radius=5.5, height=8.0, mode=Mode.ADD)
+
+        # 3x bearing mounting pins at R=9.5 mm (Z = 2.5..8.0 mm) for MR63ZZ (3 mm ID)
+        for k in range(3):
+            ang = k * 120.0
+            rx = 9.5 * math.cos(math.radians(ang))
+            ry = 9.5 * math.sin(math.radians(ang))
+            with Locations((rx, ry, 2.5 + 2.75)):
+                Cylinder(radius=2.95 / 2.0, height=5.5, mode=Mode.ADD)
+
+        # 4.15 mm NEMA 8 shaft bore through hub
+        with Locations((0, 0, 4.0)):
+            Cylinder(radius=4.15 / 2.0, height=10.0, mode=Mode.SUBTRACT)
+
+    return p.part
+
+
+def Peristaltic_Pump_Cap():
+    """3D-printable top retaining cap for the NEMA 8 micro-peristaltic pump head (prints flat on Z=0)."""
+    with BuildPart(mode=Mode.PRIVATE) as p:
+        with Locations((0, 0, 1.25)):
+            Cylinder(radius=PUMP_HEAD_D / 2.0, height=2.5, mode=Mode.ADD)
+            Cylinder(radius=3.2, height=4.0, mode=Mode.SUBTRACT)
+            for k in range(3):
+                ang = k * 120.0 + 60.0
+                with Locations(Rotation(0, 0, ang) * Location((16.0, 0, 0))):
+                    Cylinder(radius=1.2, height=4.0, mode=Mode.SUBTRACT)
+    return p.part
+
+
+def Peristaltic_Pump(pump_type=PUMP_TYPE):
+    """Full assembled NEMA 8 (20x20x30 mm) stepper + 3-roller micro-peristaltic pump
+    (for assembly clearance checks and rendering). For 3D printing, use
+    Peristaltic_Pump_Head_Housing(), Peristaltic_Pump_Rotor(), and Peristaltic_Pump_Cap().
+    """
+    with BuildPart(mode=Mode.PRIVATE) as p:
+        # 1. NEMA 8 Stepper Motor Body (Z = 0..30 mm)
+        with Locations((0, 0, PUMP_MOTOR_H / 2.0)):
+            with BuildSketch():
+                RectangleRounded(PUMP_MOTOR_D, PUMP_MOTOR_D, 1.5)
+            extrude(amount=PUMP_MOTOR_H / 2.0, both=True)
+
+        # 2. 3D-printed stator housing (Z = 30..44 mm)
+        with Locations((0, 0, PUMP_MOTOR_H)):
+            insert(Peristaltic_Pump_Head_Housing(), mode=Mode.ADD)
+
+        # 3. 3D-printed rotor + 3x MR63ZZ bearings (Z = 32..40 mm)
+        with Locations((0, 0, PUMP_MOTOR_H + 2.0)):
+            insert(Peristaltic_Pump_Rotor(), mode=Mode.ADD)
+        for k in range(3):
+            ang = k * 120.0
+            rx = 9.5 * math.cos(math.radians(ang))
+            ry = 9.5 * math.sin(math.radians(ang))
+            with Locations((rx, ry, PUMP_MOTOR_H + 6.0)):
+                Cylinder(radius=3.0, height=5.0, mode=Mode.ADD)
+
+        # 4. Top retaining cap (Z = 44..46.5 mm)
+        with Locations((0, 0, PUMP_MOTOR_H + PUMP_HEAD_H)):
+            insert(Peristaltic_Pump_Cap(), mode=Mode.ADD)
 
     return p.part
 
