@@ -232,11 +232,11 @@ def _sun_gear_solid(gear_h=19.2):
         # Central undercut neck (clears R_ROLLER=6.18 mm at R_ORBIT=9.72 mm)
         with Locations((0, 0, bot_h + neck_h / 2.0)):
             Cylinder(radius=3.2, height=neck_h, mode=Mode.ADD)
-        # 45-deg overhang-free flare up to upper gear band
+        # 45-deg overhang-free flare up to upper gear root circle (no lip into planet teeth)
         with Locations((0, 0, bot_h + neck_h + chamfer_h / 2.0)):
             Cone(
                 bottom_radius=3.2,
-                top_radius=_R_PITCH_SUN + 0.65 * _PLANET_MOD,
+                top_radius=_R_PITCH_SUN - 0.85 * _PLANET_MOD,
                 height=chamfer_h,
                 mode=Mode.ADD,
             )
