@@ -69,6 +69,21 @@ NON_LCSC_META: dict[str, dict[str, str]] = {
         "package": "DIP-6(Honeywell_ABPDAN)",
         "pdf_file": "datasheets/catalog/NONLCSC_Honeywell_ABP_Series.pdf",
     },
+    "C22550": {
+        "mpn": "StepStick_Socket_1x16",
+        "package": "Through Hole,1x16,P2.54mm",
+        "pdf_file": "",
+    },
+    "C168740": {
+        "mpn": "ISO7721DR",
+        "package": "SOIC-8(3.9x4.9)",
+        "pdf_file": "",
+    },
+    "HVC0805T1007JET": {
+        "mpn": "HVC0805T1007JET",
+        "package": "0805",
+        "pdf_file": "",
+    },
 }
 
 # Known compatible connector/footprint equivalents (pcb_fp_substring -> allowed_mpn_substrings)
@@ -80,7 +95,23 @@ COMPATIBLE_MPN_MAP: dict[str, tuple[str, ...]] = {
     "jst_xh_b4b-xh-a": ("b4b-xh-a", "xh-4a"),
     "pinheader_1x04_p2.54mm": ("2.54", "1x4", "4p", "pm254", "pz254"),
     "pinheader_1x05_p2.54mm": ("2.54", "1x5", "5p", "pm254", "pz254"),
+    "pinheader_2x05_p1.27mm": ("1.27", "2x5", "10p"),
     "pinsocket_1x08_p2.54mm": ("2.54", "1x8", "8p", "fh254"),
+    "sw_push_1p1t_xkb_ts-1187a": ("ts-1187a",),
+    "usb_c_receptacle_gct_usb4085": ("usb4085",),
+    "pogopin_millmax_smt_1pin": ("ytc1p-6030-01",),
+    "pogopin_smt_circle_guard_notched": ("ytc1p-6030-01",),
+    "esp32-s2-mini-1u": ("esp32-s3-mini-1u", "esp32-s2-mini-1u"),
+    "pololu_breakout-16": ("1x16", "16p", "stepstick", "c22550"),
+}
+
+# Explicit expected pin pitch (mm) for fine-pitch MPNs where LCSC package string omits pitch
+MPN_EXPECTED_PITCH: dict[str, float] = {
+    "lt3045edd-1": 0.45,
+    "lt3094edd": 0.45,
+    "lt3045edd": 0.50,
+    "lm27762": 0.50,
+    "stusb4500qtr": 0.50,
 }
 
 
@@ -144,7 +175,15 @@ def extract_pdf_summary(pdf_path: Path) -> dict[str, Any]:
         return {"ok": False, "error": f"pdftotext rc={r.returncode}"}
     text = r.stdout.decode("utf-8", errors="ignore")
     lines = [l.rstrip() for l in text.splitlines() if l.strip()]
-    return {"ok": True, "chars": len(text), "lines": len(lines), "text_lower": text.lower()}
+    low = text.lower()
+    bsc_pitches = sorted(
+        {
+            round(float(m), 3)
+            for m in re.findall(r'\b(0\.[2-9]\d*|1\.[0-9]+)\s*(?:mm\s*)?bsc\b', low)
+            if 0.25 <= float(m) <= 1.5
+        }
+    )
+    return {"ok": True, "chars": len(text), "lines": len(lines), "text_lower": low, "bsc_pitches": bsc_pitches}
 
 
 def load_boms(board_filter: str | None = None) -> list[dict[str, str]]:
@@ -186,14 +225,15 @@ def parse_pcb_footprints(pcb_path: Path) -> dict[str, dict[str, Any]]:
         val = m_val.group(1) if m_val else ""
 
         pad_matches = re.findall(
-            r'\(pad "([^"]*)" (\w+) (\w+)[\s\S]*?\(size ([0-9.]+) ([0-9.]+)\)',
+            r'\(pad "([^"]*)" (\w+) (\w+)\s+\(at ([0-9.-]+) ([0-9.-]+)(?: [0-9.-]+)?\)[\s\S]*?\(size ([0-9.]+) ([0-9.]+)\)',
             chunk,
         )
         numbered_pads: set[str] = set()
         smd_numbered: set[str] = set()
         tht_numbered: set[str] = set()
+        smd_coords: list[tuple[float, float]] = []
         mech_pads = 0
-        for pnum, ptype, _shape, _sx, _sy in pad_matches:
+        for pnum, ptype, _shape, px_s, py_s, _sx, _sy in pad_matches:
             if not pnum:
                 continue
             if pnum.upper() in ("MP", "MH", "SH", "SHIELD", "G1", "G2") or ptype == "np_thru_hole":
@@ -202,8 +242,21 @@ def parse_pcb_footprints(pcb_path: Path) -> dict[str, dict[str, Any]]:
             numbered_pads.add(pnum)
             if ptype == "smd":
                 smd_numbered.add(pnum)
+                if pnum.isdigit():
+                    smd_coords.append((float(px_s), float(py_s)))
             elif ptype == "thru_hole":
                 tht_numbered.add(pnum)
+
+        min_pitch_mm: float | None = None
+        if len(smd_coords) >= 2:
+            dists = [
+                ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** 0.5
+                for i, (x1, y1) in enumerate(smd_coords)
+                for x2, y2 in smd_coords[i + 1 :]
+            ]
+            nonzero = [d for d in dists if d >= 0.2]
+            if nonzero:
+                min_pitch_mm = round(min(nonzero), 3)
 
         out[ref] = {
             "fp_full": fp_full,
@@ -214,6 +267,7 @@ def parse_pcb_footprints(pcb_path: Path) -> dict[str, dict[str, Any]]:
             "smd_pad_count": len(smd_numbered),
             "tht_pad_count": len(tht_numbered),
             "mech_pad_count": mech_pads,
+            "min_pitch_mm": min_pitch_mm,
         }
     return out
 
@@ -289,7 +343,7 @@ def verify_item(
             reasons.append(f"PKG_MISMATCH({pkg} vs PCB={pcb_fp})")
         return ("MISMATCH" if reasons else "OK"), (reasons or ["OK"])
 
-    # 3. SMD chip passive size check (0201..2512) and THT vs SMD check
+    # 3. SMD chip passive size check (0201..2512), SOD variant check, crystal/inductor/elec-cap size check, and THT vs SMD check
     if "through hole" in pkg_l and pcb_info["smd_pad_count"] > 0 and pcb_info["tht_pad_count"] == 0:
         reasons.append(f"MOUNT_TYPE_MISMATCH(PCB=SMD vs LCSC={pkg})")
     smd_sizes = ("0201", "0402", "0603", "0805", "1206", "1210", "2010", "2512")
@@ -297,6 +351,35 @@ def verify_item(
     pcb_sizes = [sz for sz in smd_sizes if f"_{sz}_" in pcb_l or pcb_l.endswith(sz) or f"-{sz}" in pcb_l]
     if pkg_sizes and pcb_sizes and set(pkg_sizes) != set(pcb_sizes):
         reasons.append(f"SMD_SIZE_MISMATCH(PCB={pcb_sizes[0]} vs LCSC={pkg_sizes[0]})")
+
+    sod_variants = ("123", "323", "523")
+    pkg_sods = [s for s in sod_variants if re.search(rf'sod[-_]?{s}', pkg_l)]
+    pcb_sods = [s for s in sod_variants if re.search(rf'sod[-_]?{s}', pcb_l)]
+    if pkg_sods and pcb_sods and set(pkg_sods) != set(pcb_sods):
+        reasons.append(f"SOD_SIZE_MISMATCH(PCB=SOD-{pcb_sods[0]} vs LCSC=SOD-{pkg_sods[0]})")
+
+    xtal_sizes = ("3215", "3225", "2016", "2520", "5032")
+    pkg_xtals = [s for s in xtal_sizes if s in pkg_l]
+    pcb_xtals = [s for s in xtal_sizes if s in pcb_l]
+    if pkg_xtals and pcb_xtals and set(pkg_xtals) != set(pcb_xtals):
+        reasons.append(f"XTAL_SIZE_MISMATCH(PCB={pcb_xtals[0]} vs LCSC={pkg_xtals[0]})")
+
+    # Discrete dimensional match for inductors/capacitors (e.g. 7.3x6.6mm, D6.3xL7.7mm)
+    dim_matched = False
+    m_elec_pcb = re.search(r'cp_elec_(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)', pcb_l)
+    m_elec_pkg = re.search(r'd(\d+(?:\.\d+)?)xl(\d+(?:\.\d+)?)mm', pkg_l)
+    if m_elec_pcb and m_elec_pkg:
+        if abs(float(m_elec_pcb.group(1)) - float(m_elec_pkg.group(1))) > 0.3 or abs(float(m_elec_pcb.group(2)) - float(m_elec_pkg.group(2))) > 0.3:
+            reasons.append(f"CAP_SIZE_MISMATCH(PCB={m_elec_pcb.group(1)}x{m_elec_pcb.group(2)} vs LCSC={m_elec_pkg.group(1)}x{m_elec_pkg.group(2)})")
+        else:
+            dim_matched = True
+    m_ind_pcb = re.search(r'_(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)mm', pcb_l)
+    m_ind_pkg = re.search(r'(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)mm', pkg_l)
+    if m_ind_pcb and m_ind_pkg and pcb_l.startswith("l_"):
+        if sorted((float(m_ind_pcb.group(1)), float(m_ind_pcb.group(2)))) != sorted((float(m_ind_pkg.group(1)), float(m_ind_pkg.group(2)))):
+            reasons.append(f"IND_SIZE_MISMATCH(PCB={m_ind_pcb.group(1)}x{m_ind_pcb.group(2)} vs LCSC={m_ind_pkg.group(1)}x{m_ind_pkg.group(2)})")
+        else:
+            dim_matched = True
 
     # 4. Connector / specialized footprint MPN compatibility
     for fp_key, allowed_mpns in COMPATIBLE_MPN_MAP.items():
@@ -331,9 +414,36 @@ def verify_item(
         if pcb_info["signal_pad_count"] != conn_pins:
             reasons.append(f"CONN_PAD_MISMATCH(PCB_pads={pcb_info['signal_pad_count']} vs FP={conn_pins})")
 
+    # 7. IC body size & pin pitch checks (catches e.g. DFN-12 0.5mm vs 0.45mm pitch mismatches)
+    m_fp_pitch = re.search(r'_p(\d+(?:\.\d+)?)mm', pcb_l)
+    fp_pitch = float(m_fp_pitch.group(1)) if m_fp_pitch else None
+    actual_pitch = pcb_info.get("min_pitch_mm")
+    if fp_pitch is not None and actual_pitch is not None and abs(fp_pitch - actual_pitch) > 0.02:
+        reasons.append(f"PCB_PAD_PITCH_MISMATCH(FP_name=P{fp_pitch}mm vs pads={actual_pitch}mm)")
+
+    m_fp_body = re.search(r'_(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)mm', pcb_l)
+    m_pkg_body = re.search(r'\((\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)\)', pkg_l)
+    if m_fp_body and m_pkg_body and pcb_fam in ("DFN", "QFN", "QFP", "MSOP", "TSSOP", "SOIC"):
+        fp_dims = sorted((float(m_fp_body.group(1)), float(m_fp_body.group(2))))
+        pkg_dims = sorted((float(m_pkg_body.group(1)), float(m_pkg_body.group(2))))
+        if any(abs(a - b) > 0.25 for a, b in zip(fp_dims, pkg_dims)):
+            reasons.append(f"PKG_BODY_SIZE_MISMATCH(PCB={fp_dims[0]}x{fp_dims[1]}mm vs LCSC={pkg_dims[0]}x{pkg_dims[1]}mm)")
+
+    if fp_pitch is not None:
+        for mpn_key, exp_pitch in MPN_EXPECTED_PITCH.items():
+            if mpn_key in mpn_l:
+                if abs(fp_pitch - exp_pitch) > 0.02:
+                    reasons.append(f"PKG_PITCH_MISMATCH(PCB=P{fp_pitch}mm vs expected={exp_pitch}mm for {mpn})")
+                break
+        else:
+            bsc_pitches = meta.get("_bsc_pitches") or []
+            if bsc_pitches and pcb_fam in ("DFN", "QFN", "MSOP", "TSSOP", "QFP"):
+                if not any(abs(fp_pitch - p) <= 0.02 for p in bsc_pitches):
+                    reasons.append(f"PKG_PITCH_MISMATCH(PCB=P{fp_pitch}mm vs PDF_BSC={bsc_pitches})")
+
     if reasons:
         return "MISMATCH", reasons
-    if pcb_fam or pkg_sizes or any(k in pcb_l for k in COMPATIBLE_MPN_MAP):
+    if pcb_fam or pkg_sizes or pkg_sods or pkg_xtals or dim_matched or any(k in pcb_l for k in COMPATIBLE_MPN_MAP):
         return "OK", ["OK"]
     return "CHECK", [f"CHECK({pkg} vs PCB={pcb_fp})"]
 
@@ -442,6 +552,7 @@ def run_verification(board_filter: str | None = None, skip_download: bool = Fals
 
     mismatches = 0
     missing_pdfs = 0
+    pdf_cache: dict[str, dict[str, Any]] = {}
     for it in bom_items:
         board = it["board"]
         ref = it["designator"]
@@ -452,12 +563,19 @@ def run_verification(board_filter: str | None = None, skip_download: bool = Fals
         is_lcsc = bool(re.fullmatch(r"C\d+", code))
         if is_lcsc:
             meta = index.get(code, {})
+            if meta.get("status") != "OK" and code in NON_LCSC_META:
+                meta = NON_LCSC_META[code]
         else:
             meta = NON_LCSC_META.get(code) or (NON_LCSC_META.get(it["comment"]) if not code else None) or {}
 
         mpn = meta.get("mpn", "—")
         pf = meta.get("pdf_file", "")
-        status, reasons = verify_item(it, pcb_info, meta if meta else None)
+        meta_for_check = dict(meta) if meta else None
+        if meta_for_check is not None and pf and is_valid_pdf(REPO_ROOT / pf):
+            if pf not in pdf_cache:
+                pdf_cache[pf] = extract_pdf_summary(REPO_ROOT / pf)
+            meta_for_check["_bsc_pitches"] = pdf_cache[pf].get("bsc_pitches", [])
+        status, reasons = verify_item(it, pcb_info, meta_for_check)
         if status == "MISMATCH":
             mismatches += 1
             findings.append({"board": board, "ref": ref, "lcsc": code, "mpn": mpn, "reasons": reasons})

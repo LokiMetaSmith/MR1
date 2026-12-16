@@ -897,8 +897,8 @@
   ],
   "text_variables": {
     "BOARD_REV": "B",
-    "HW_RELEASE": "v1.0.0-rc2",
-    "GIT_TAG": "hw-v1.0.0-rc2"
+    "GIT_TAG": "hw-v1.0.0-rc2",
+    "HW_RELEASE": "v1.0.0-rc2"
   },
   "tuning_profiles": {
     "meta": {

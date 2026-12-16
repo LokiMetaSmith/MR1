@@ -134,11 +134,46 @@ class TestKiCadDrcErcGate(unittest.TestCase):
 
     def test_end_to_end_pcb_bom_datasheet_parity(self):
         """Verifies PCB <-> BOM <-> LCSC/Datasheet footprint and pin-count parity across all boards."""
-        from scripts.verify_datasheets import run_verification
+        from scripts.verify_datasheets import REPORT_PATH, run_verification
 
         rc, findings = run_verification(skip_download=True)
         self.assertEqual(rc, 0, f"PCB/BOM/Datasheet mismatches found: {findings}")
         self.assertEqual(findings, [])
+
+        # Every populated LCSC part must resolve to OK (never CHECK)
+        lcsc_checks = [
+            line
+            for line in REPORT_PATH.read_text(encoding="utf-8").splitlines()
+            if "| CHECK |" in line and "| `C" in line
+        ]
+        self.assertEqual(lcsc_checks, [], f"Populated LCSC parts still unverified (CHECK): {lcsc_checks}")
+
+    def test_pitch_mismatch_is_caught_for_lt3045_dd12(self):
+        """Regression guard: LT3045EDD-1 (0.45 mm pitch) on a 0.50 mm footprint must fail verification."""
+        from scripts.verify_datasheets import verify_item
+
+        item = {
+            "board": "MR1",
+            "designator": "U4",
+            "comment": "LT3045xDD",
+            "footprint": "Package_DFN_QFN:DFN-12-1EP_3x3mm_P0.5mm_EP1.6x2.5mm_ThermalVias",
+            "lcsc": "C666575",
+        }
+        pcb_info = {
+            "fp_full": item["footprint"],
+            "fp_short": "DFN-12-1EP_3x3mm_P0.5mm_EP1.6x2.5mm_ThermalVias",
+            "value": "LT3045xDD",
+            "numbered_pads": [str(i) for i in range(1, 14)],
+            "signal_pad_count": 13,
+            "smd_pad_count": 13,
+            "tht_pad_count": 0,
+            "mech_pad_count": 0,
+            "min_pitch_mm": 0.5,
+        }
+        meta = {"mpn": "LT3045EDD-1#PBF", "package": "DFN-12-EP(3x3)"}
+        status, reasons = verify_item(item, pcb_info, meta)
+        self.assertEqual(status, "MISMATCH")
+        self.assertTrue(any("PKG_PITCH_MISMATCH" in r for r in reasons), reasons)
 
 
 if __name__ == "__main__":

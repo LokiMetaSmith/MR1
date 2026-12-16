@@ -2187,6 +2187,28 @@
     "status": "OK",
     "stock": 709
   },
+  "C666575": {
+    "brand": "ADI",
+    "lcsc": "C666575",
+    "mpn": "LT3045EDD-1#PBF",
+    "package": "DFN-12-EP(3x3)",
+    "params": {
+      "Features": "Over Current Protection;Thermal shutdown;Enable control;Short Circuit Protection;Input under-voltage protection;Operating status indication",
+      "Number of Outputs": "1",
+      "Operating Temperature": "-40\u2103~+125\u2103@(Tj)",
+      "Operating Voltage": "20V",
+      "Output Configuration": "Positive",
+      "Output Current": "500mA",
+      "Output Type": "Adjustable",
+      "Output Voltage": "0V~15V",
+      "Supply Current (Iq)": "2.3mA"
+    },
+    "pdf_file": "datasheets/catalog/C666575_LT3045EDD-1_PBF.pdf",
+    "pdf_status": "OK",
+    "pdf_url": "https://datasheet.lcsc.com/datasheet/pdf/77d9c490eb47f85660e8a42c6fb7e6a0.pdf?productCode=C666575",
+    "status": "OK",
+    "stock": 0
+  },
   "C670493": {
     "brand": "ADI",
     "lcsc": "C670493",
