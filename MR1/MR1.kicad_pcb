@@ -1016,7 +1016,7 @@
 			(uuid "b158d61d-1224-4109-add3-ae4b52a21d1a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+		(model "${KIPRJMOD}/3dmodels/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10818,7 +10818,7 @@
 			(uuid "5bf7ce6b-79e7-427c-9ff9-d79338dbca11")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/3dmodels/SW_Push_1P1T_XKB_TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18808,7 +18808,7 @@
 			(uuid "a4ff8316-d7b9-4d91-9496-d4f328ad0d80")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_SON.3dshapes/WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65.step"
+		(model "${KIPRJMOD}/3dmodels/WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20972,7 +20972,7 @@
 			(uuid "5682f236-6f9f-4580-bb3f-857c37a669c5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/3dmodels/SW_Push_1P1T_XKB_TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -34773,7 +34773,7 @@
 			(uuid "b84382bd-ba90-426e-8b28-35c389d02b35")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/RF_Module.3dshapes/ESP32-S2-MINI-1U.step"
+		(model "${KIPRJMOD}/3dmodels/ESP32-S3-MINI-1U.step"
 			(offset
 				(xyz 0 0 0)
 			)

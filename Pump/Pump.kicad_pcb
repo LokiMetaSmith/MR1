@@ -3348,7 +3348,7 @@
 			(uuid "499e25fd-8047-4751-9a50-6ffbf530b686")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Module.3dshapes/Pololu_Breakout-16_15.2x20.3mm.step"
+		(model "${KIPRJMOD}/3dmodels/Pololu_Breakout-16_15.2x20.3mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4346,7 +4346,7 @@
 			(uuid "60a825fc-e8da-45f3-a3ee-ae8d289c0510")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Bourns_SRP7028A_7.3x6.6mm.step"
+		(model "${KIPRJMOD}/3dmodels/L_Bourns_SRP7028A_7.3x6.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6027,7 +6027,7 @@
 			(uuid "b467b715-8bfd-4100-9e04-084cb0ea9271")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Sensor_Pressure.3dshapes/Honeywell_ABPDAN.step"
+		(model "${KIPRJMOD}/3dmodels/Honeywell_ABPDAN.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6504,7 +6504,7 @@
 			(uuid "f929db55-ce41-4f3b-94d9-c4d903f56e9a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Module.3dshapes/Pololu_Breakout-16_15.2x20.3mm.step"
+		(model "${KIPRJMOD}/3dmodels/Pololu_Breakout-16_15.2x20.3mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8365,7 +8365,7 @@
 			(uuid "3351db5f-57bc-440d-bb4a-2f170433f42c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13710,7 +13710,7 @@
 			(uuid "80e576b8-d256-40db-849b-39c6e5b565e8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Sensor_Pressure.3dshapes/Honeywell_ABPDAN.step"
+		(model "${KIPRJMOD}/3dmodels/Honeywell_ABPDAN.step"
 			(offset
 				(xyz 0 0 0)
 			)
