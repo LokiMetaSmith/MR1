@@ -176,7 +176,7 @@ def format_jlcpcb_cpl_and_bom(b_name, pos_file, bom_file, pos_dir):
             bom_rows.append(row)
 
     is_smt_board = (b_name != "Interposer")
-    enforce_1to1 = (b_name in ("Amplifier", "MR1"))
+    enforce_1to1 = (b_name in ("Amplifier", "MR1", "Amplifier_ECO", "MR1_ECO"))
     non_smt_prefixes = ("FID", "NT", "SYM", "MH", "H", "TP", "REF", "W", "NP")
 
     # Filter & format CPL
@@ -324,6 +324,22 @@ def export_kicad(verbose=True):
             "pos_dir": EXPORTS_DIR / "pos_interposer",
             "zip_name": "Interposer_Gerbers.zip",
         },
+        {
+            "name": "MR1_ECO",
+            "pcb": REPO_ROOT / "MR1_ECO" / "MR1_ECO.kicad_pcb",
+            "sch": REPO_ROOT / "MR1_ECO" / "MR1_ECO.kicad_sch",
+            "gerber_dir": EXPORTS_DIR / "gerbers_mr1_eco",
+            "pos_dir": EXPORTS_DIR / "pos_mr1_eco",
+            "zip_name": "MR1_ECO_Gerbers.zip",
+        },
+        {
+            "name": "Amplifier_ECO",
+            "pcb": REPO_ROOT / "Amplifier_ECO" / "Amplifier_ECO.kicad_pcb",
+            "sch": REPO_ROOT / "Amplifier_ECO" / "Amplifier_ECO.kicad_sch",
+            "gerber_dir": EXPORTS_DIR / "gerbers_amplifier_eco",
+            "pos_dir": EXPORTS_DIR / "pos_amplifier_eco",
+            "zip_name": "Amplifier_ECO_Gerbers.zip",
+        },
     ]
 
     schematics_dir = EXPORTS_DIR / "schematics"
@@ -431,6 +447,18 @@ def export_kicad_3d(verbose=True):
             "folder": "pump",
             "pcb": REPO_ROOT / "Pump" / "Pump.kicad_pcb",
             "origin": None,
+        },
+        {
+            "name": "PCB_Main_Reader_ECO_kicad",
+            "folder": "reader",
+            "pcb": REPO_ROOT / "MR1_ECO" / "MR1_ECO.kicad_pcb",
+            "origin": None,
+        },
+        {
+            "name": "PCB_Amplifier_ECO_kicad",
+            "folder": "cartridge",
+            "pcb": REPO_ROOT / "Amplifier_ECO" / "Amplifier_ECO.kicad_pcb",
+            "origin": "43.7042x42.0206mm",
         },
     ]
 

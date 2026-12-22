@@ -679,13 +679,13 @@
           "group_by": false,
           "label": "Datasheet",
           "name": "Datasheet",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
           "label": "Description",
           "name": "Description",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
@@ -697,7 +697,7 @@
           "group_by": false,
           "label": "Mouser PN",
           "name": "Mouser PN",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
@@ -775,7 +775,7 @@
           "group_by": false,
           "label": "Quantity",
           "name": "Quantity",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
@@ -793,7 +793,7 @@
           "group_by": false,
           "label": "price",
           "name": "price",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,

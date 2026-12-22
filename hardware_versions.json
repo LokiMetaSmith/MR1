@@ -57,6 +57,28 @@
       "firmware_rel_macro": "PUMP_HW_RELEASE",
       "title": "MR1 Nanopore Reader - Peristaltic Pump & USB-PD Power Hub",
       "notes": "2-layer FR4 Pump + USB-PD controller board."
+    },
+    "MR1_ECO": {
+      "pcb": "MR1_ECO/MR1_ECO.kicad_pcb",
+      "sch": "MR1_ECO/MR1_ECO.kicad_sch",
+      "pro": "MR1_ECO/MR1_ECO.kicad_pro",
+      "pcb_rev": "A-ECO",
+      "release_version": "v1.0.0-eco1",
+      "status": "eco_draft",
+      "git_tag": "hw-v1.0.0-eco1",
+      "title": "MR1 ECO Main Controller Board",
+      "notes": "Cost- and stock-optimized Balanced ECO variant (80x50 mm, drop-in compatible with MR1 housing/firmware)."
+    },
+    "Amplifier_ECO": {
+      "pcb": "Amplifier_ECO/Amplifier_ECO.kicad_pcb",
+      "sch": "Amplifier_ECO/Amplifier_ECO.kicad_sch",
+      "pro": "Amplifier_ECO/Amplifier_ECO.kicad_pro",
+      "pcb_rev": "A-ECO",
+      "release_version": "v1.0.0-eco1",
+      "status": "eco_draft",
+      "git_tag": "hw-v1.0.0-eco1",
+      "title": "MR1 ECO Cartridge Amplifier Headstage",
+      "notes": "Cost- and stock-optimized 4-layer FR4 Balanced ECO headstage (drop-in compatible with Interposer/MR1)."
     }
   }
 }

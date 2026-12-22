@@ -25,6 +25,8 @@ SILK_PLACEMENTS = {
     "Amplifier": {"label": "AMP REV ${REVISION}", "x": 43.7, "y": 65.0, "uuid": "a1b2c3d4-0002-4000-8000-000000000002"},
     "Interposer": {"label": "INT REV ${REVISION}", "x": 43.7, "y": 63.0, "uuid": "a1b2c3d4-0003-4000-8000-000000000003"},
     "Pump": {"label": "PUMP REV ${REVISION}", "x": 100.0, "y": 58.0, "uuid": "a1b2c3d4-0004-4000-8000-000000000004"},
+    "MR1_ECO": {"label": "MR1-ECO REV ${REVISION}", "x": 73.6, "y": 42.5, "uuid": "a1b2c3d4-0005-4000-8000-000000000005"},
+    "Amplifier_ECO": {"label": "AMP-ECO REV ${REVISION}", "x": 43.7, "y": 65.0, "uuid": "a1b2c3d4-0006-4000-8000-000000000006"},
 }
 
 

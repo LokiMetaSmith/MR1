@@ -479,6 +479,23 @@
     "lcsc": "C15255",
     "status": "NOT_IN_LCSC"
   },
+  "C1545": {
+    "brand": "FH",
+    "lcsc": "C1545",
+    "mpn": "0402CG100J500NT",
+    "package": "0402",
+    "params": {
+      "Capacitance": "10pF",
+      "Temperature Coefficient": "C0G",
+      "Tolerance": "\u00b15%",
+      "Voltage Rating": "50V"
+    },
+    "pdf_file": "datasheets/catalog/C1545_0402CG100J500NT.pdf",
+    "pdf_status": "OK",
+    "pdf_url": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1545",
+    "status": "OK",
+    "stock": 436900
+  },
   "C1546": {
     "brand": "FH",
     "lcsc": "C1546",
@@ -1497,6 +1514,31 @@
     "status": "OK",
     "stock": 20
   },
+  "C26804": {
+    "brand": "TI",
+    "lcsc": "C26804",
+    "mpn": "REF3020AIDBZR",
+    "package": "SOT-23",
+    "params": {
+      "Features": "-",
+      "Minimum Cathode Current for Regulation": "-",
+      "Noise - 1/10Hz to 10Hz": "23uVp-p",
+      "Noise - 10Hz to 10kHz": "65uVrms",
+      "Operating Temperature": "-40\u2103~+125\u2103",
+      "Output Current": "25mA",
+      "Output Type": "Fixed",
+      "Output Voltage": "2.048V",
+      "Quiescent Current": "50uA",
+      "Reference Type": "Series",
+      "Tolerance": "\u00b10.2%",
+      "Voltage - Supply": "2.098V~5.5V"
+    },
+    "pdf_file": "datasheets/catalog/C26804_REF3020AIDBZR.pdf",
+    "pdf_status": "OK",
+    "pdf_url": "https://datasheet.lcsc.com/datasheet/pdf/83cb04ab27884d1fa99fa603d62ed3e3.pdf?productCode=C26804",
+    "status": "OK",
+    "stock": 946
+  },
   "C2681320": {
     "brand": "TI",
     "lcsc": "C2681320",
@@ -2075,6 +2117,30 @@
     "status": "OK",
     "stock": 5930
   },
+  "C5648": {
+    "brand": "Nexperia",
+    "lcsc": "C5648",
+    "mpn": "74HC4053PW,118",
+    "package": "TSSOP-16",
+    "params": {
+      "Bandwidth": "170MHz",
+      "Con": "-",
+      "Features": "Level shifting;Glitch-free switching",
+      "Number of Channels": "3",
+      "Operating Temperature": "-40\u2103~+125\u2103",
+      "Propagation Delay": "12ns",
+      "Ron": "80\u03a9",
+      "Switch Circuit": "2:1",
+      "Turn-off time": "21ns",
+      "Turn-on time": "20ns",
+      "Voltage - Supply": "2V~10V"
+    },
+    "pdf_file": "datasheets/catalog/C5648_74HC4053PW_118.pdf",
+    "pdf_status": "OK",
+    "pdf_url": "https://datasheet.lcsc.com/datasheet/pdf/176a996d087210c9e4d002f82a5fe329.pdf?productCode=C5648",
+    "status": "OK",
+    "stock": 14765
+  },
   "C60490": {
     "brand": "YAGEO",
     "lcsc": "C60490",
@@ -2257,6 +2323,34 @@
     "pdf_url": "https://datasheet.lcsc.com/datasheet/pdf/d6832321f3351612f8ef0d13d1d8729d.pdf?productCode=C689169",
     "status": "OK",
     "stock": 0
+  },
+  "C706705": {
+    "brand": "ADI",
+    "lcsc": "C706705",
+    "mpn": "AD7689BCPZRL7",
+    "package": "LFCSP-20(4x4)",
+    "params": {
+      "ADC architecture": "SAR",
+      "Clock Frequency": "-",
+      "Clock/Oscillator": "Built-in",
+      "DNL (LSB)": "0.25LSB",
+      "Features": "Bipolar input;Multiplexers;Built-in temperature sensor",
+      "Integral non - linearity": "0.4LSB",
+      "Interface": "SPI",
+      "Number of Channels": "8",
+      "Operating Temperature": "-40\u2103~+85\u2103",
+      "Programmable Gain": "-",
+      "Quiescent Current (Iq)": "50nA",
+      "Resolution(Bits)": "250kHz;16",
+      "S/N Ratio": "92.5dB",
+      "Voltage - Supply": "2.3V~5.5V",
+      "Voltage Reference": "Built-in"
+    },
+    "pdf_file": "datasheets/catalog/C706705_AD7689BCPZRL7.pdf",
+    "pdf_status": "OK",
+    "pdf_url": "https://datasheet.lcsc.com/datasheet/pdf/121eb01963c9bffd6b98431ce5be32e9.pdf?productCode=C706705",
+    "status": "OK",
+    "stock": 6000
   },
   "C7095263": {
     "brand": "Global Connector Technology",
@@ -2441,6 +2535,35 @@
     "pdf_url": "https://datasheet.lcsc.com/datasheet/pdf/7e76791117f18673ac34573199b24168.pdf?productCode=C916372",
     "status": "OK",
     "stock": 263800
+  },
+  "C92494": {
+    "brand": "TI",
+    "lcsc": "C92494",
+    "mpn": "OPA320AIDBVR",
+    "package": "SOT-23-5",
+    "params": {
+      "Common Mode Rejection Ratio(CMRR)": "114dB",
+      "Dual Supply": "-2.75V~-900mV;900mV~2.75V",
+      "Features": "Enable/shutdown function;EMI filtering/RF suppression;Built-in compensation;ESD Protection;Reverse-phase input protection",
+      "Gain Bandwidth Product": "20MHz",
+      "Ib - Input Bias Current": "0.2pA",
+      "Input Offset Current(Ios)": "0.9pA",
+      "Input Offset Voltage Drift(Vos TC)": "1.5uV/\u2103",
+      "Input Voltage Noise Density": "7nV/\u221aHz@10kHz",
+      "Number of Channels": "Single-channel",
+      "Operating Temperature": "-40\u2103~+125\u2103",
+      "Output Current": "65mA",
+      "Quiescent Current": "1.45mA",
+      "Rail to Rail": "Rail-to-Rail Input, Rail-to-Rail Output",
+      "Single Supply": "1.8V~5.5V",
+      "Slew Rate": "10V/us",
+      "Vos - Input Offset Voltage": "150uV"
+    },
+    "pdf_file": "datasheets/catalog/C92494_OPA320AIDBVR.pdf",
+    "pdf_status": "OK",
+    "pdf_url": "https://datasheet.lcsc.com/datasheet/pdf/d1ea7b9e76834fb8be39fe88eb50b242.pdf?productCode=C92494",
+    "status": "OK",
+    "stock": 4710
   },
   "C92498": {
     "brand": "TI",

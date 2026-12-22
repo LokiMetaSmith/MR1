@@ -37,6 +37,8 @@ BOARD_PCBS: dict[str, Path] = {
     "Amplifier": REPO_ROOT / "Amplifier" / "Amplifier.kicad_pcb",
     "Pump": REPO_ROOT / "Pump" / "Pump.kicad_pcb",
     "Interposer": REPO_ROOT / "Interposer" / "Interposer.kicad_pcb",
+    "MR1_ECO": REPO_ROOT / "MR1_ECO" / "MR1_ECO.kicad_pcb",
+    "Amplifier_ECO": REPO_ROOT / "Amplifier_ECO" / "Amplifier_ECO.kicad_pcb",
 }
 
 LCSC_DETAIL_URL = "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode={code}"

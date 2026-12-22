@@ -31,6 +31,7 @@ Comprehensive engineering specifications, assembly standard operating procedures
 | [INTERPOSER_FOUR_ELECTRODE_SPEC.md](INTERPOSER_FOUR_ELECTRODE_SPEC.md) | Markdown Documentation | Engineering specification for Gamry 4-electrode topology and concentric driven guards. |
 | [MICROPORE_NACL_CONFIGURATIONS.md](MICROPORE_NACL_CONFIGURATIONS.md) | Markdown Documentation | Operational configuration matrix for 10 µm and 100 µm apertures across NaCl concentrations. |
 | [MR1_DATA_EXCHANGE_SPEC.md](MR1_DATA_EXCHANGE_SPEC.md) | Markdown Documentation | Interface specification for inter-board communication via USB-C SBU lines. |
+| [MR1_ECO_VARIANT_SPEC.md](MR1_ECO_VARIANT_SPEC.md) | Markdown Documentation | Cost- and availability-optimized Balanced ECO variant architecture and LCSC BOM specification. |
 | [MULTI_STAGE_CONCENTRIC_CASTING_SPEC.md](MULTI_STAGE_CONCENTRIC_CASTING_SPEC.md) | Markdown Documentation | Specification for casting multi-stage concentric PDMS silicone flow cell gaskets. |
 | [OPAMP_SIGNAL_CONDITIONING_SPEC.md](OPAMP_SIGNAL_CONDITIONING_SPEC.md) | Markdown Documentation | Detailed specification of op-amp conditioning, gain-bandwidth calculations, and stability. |
 | [OPENAUTO_CFD.md](OPENAUTO_CFD.md) | Markdown Documentation | Documentation for OpenAuto CFD co-design, 3D visualizer, and KiCad action plugin. |
